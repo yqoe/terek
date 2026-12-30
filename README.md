@@ -46,7 +46,9 @@ and Lean confirms a counterexample at 62 mm, where only 3 mm remain.
 
 ## Quick start
 
-The compiler requires Python 3.9+ and uses only the standard library.
+The alpha compiler runs on Python 3.9+ with only the standard library.
+The language and Python API may change before the stable release.
+
 Install from the repository root.
 
 ```sh

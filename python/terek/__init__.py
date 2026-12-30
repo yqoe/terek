@@ -21,7 +21,7 @@ __all__ = [
     "export_lean",
 ]
 
-__version__ = "0.4.0"
+__version__ = "0.4.0a1"
 
 
 def _compile(path, params, verify, source=None):
@@ -75,7 +75,7 @@ def load_with_manifest(
     except ImportError as exc:
         raise ImportError(
             "MuJoCo Python bindings are not installed. "
-            "Install them with `pip install mujoco` (or `pip install '.[mujoco]'`)."
+            "Install them with `pip install mujoco` (or `pip install --pre 'terek[mujoco]'`)."
         ) from exc
     model = mujoco.MjModel.from_xml_string(res.xml)
     return model, res
