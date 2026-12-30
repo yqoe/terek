@@ -1,0 +1,68 @@
+// 3-DOF robotic arm demonstrating named Mount("wrist"),
+// ImportMJCF("assets/simple_gripper.xml", prefix: "gripper_"),
+// and .raw(...) attribute escape hatches.
+
+param linkLen: Length = 32.cm
+
+component Arm3DOF(baseHeight: Length) {
+    Body("base") {
+        Cylinder(radius: 9.cm, length: baseHeight)
+            .name("pedestal")
+            .color(#3c4048)
+
+        Body("shoulder") {
+            HingeJoint("yaw", axis: .z)
+                .range(-180.deg ... 180.deg)
+                .damping(2.0)
+                .positionControl(kp: 120, ctrlRange: -3.14...3.14)
+                .encoder()
+
+            HingeJoint("pitch", axis: .y)
+                .range(-90.deg ... 90.deg)
+                .damping(2.0)
+                .positionControl(kp: 120, ctrlRange: -1.57...1.57)
+                .encoder()
+
+            Capsule(radius: 4.cm, length: linkLen)
+                .at(z: linkLen / 2)
+                .color(#4b8bbe)
+                .raw(solref: [0.02, 1.0], solimp: [0.9, 0.95, 0.001])
+
+            Body("elbow") {
+                HingeJoint("pitch", axis: .y)
+                    .range(-135.deg ... 135.deg)
+                    .damping(1.2)
+                    .positionControl(kp: 80, ctrlRange: -2.35...2.35)
+                    .encoder()
+
+                Capsule(radius: 3.cm, length: linkLen * 0.85)
+                    .at(z: linkLen * 0.425)
+                    .color(#6ab04c)
+
+                Mount("wrist")
+                    .at(z: linkLen * 0.85)
+            }
+            .at(z: linkLen)
+        }
+        .at(z: baseHeight / 2)
+    }
+}
+
+Model("mounted_arm") {
+    Option()
+        .timestep(2.ms)
+        .integrator(.implicitFast)
+
+    World {
+        Light("overhead")
+            .at(x: 0, y: 0, z: 3.m)
+            .dir([0, 0, -1])
+
+        Ground().checkerboard()
+
+        let arm = Arm3DOF(baseHeight: 16.cm).at(z: 8.cm)
+
+        ImportMJCF("assets/simple_gripper.xml", prefix: "gripper_")
+            .mountedAt(arm.base.shoulder.elbow.wrist)
+    }
+}

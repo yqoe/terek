@@ -1,0 +1,3 @@
+include SPEC.md LEAN_VERIFICATION.md
+recursive-include examples *.terek *.xml *.csv
+recursive-include python/tests *.py *.xml

@@ -1,0 +1,80 @@
+// Multi-agent swarm generated from CSV parameters + deterministic seeded PRNG.
+// Override at compile time:
+//   terek inspect examples/multi_agent_swarm.terek --param count=8 --param seed=7
+
+param count: Int = 6
+param seed: Int = 42
+param arenaRadius: Length = 2.5.m
+
+let specs = load_csv("swarm_specs.csv")
+let masterRng = rng(seed)
+
+component Rover(radius: Float, height: Float, bodyMass: Float, paint: Color, gear: Float) {
+    Body("chassis") {
+        FreeJoint("free")
+        Cylinder(radius: radius, length: height)
+            .name("shell")
+            .mass(bodyMass)
+            .color(paint)
+            .tag("rover_shell")
+
+        Site("imu")
+            .at(z: height / 2)
+            .imu()
+
+        for (w, side) in enumerate([-1.0, 1.0]) {
+            Body("wheel_\(w)") {
+                HingeJoint("axle", axis: .y)
+                    .damping(0.2)
+                    .velocityControl(kv: 2.0, ctrlRange: -10...10)
+                    .velSensor()
+
+                Cylinder(radius: 5.cm, length: 3.cm)
+                    .name("tire_\(w)")
+                    .rotate(x: 90.deg)
+                    .color(#22252a)
+                    .friction([1.1, 0.005, 0.0001])
+                    .raw(solref: [0.02, 1.0])
+            }
+            .at(y: side * (radius.m + 2.5.cm), z: -height / 4)
+        }
+    }
+}
+
+Model("multi_agent_swarm") {
+    Option()
+        .timestep(2.ms)
+        .integrator(.implicitFast)
+
+    World {
+        Light("key")
+            .at(x: 2.m, y: -2.m, z: 5.m)
+            .dir([-0.2, 0.2, -1])
+
+        Ground()
+            .checkerboard()
+            .tag("floor")
+
+        for i in 0..<count {
+            let r = masterRng.fork(i)
+            let spec = specs[i % len(specs)]
+            let angle = (i * 2.0 * pi) / count
+            let dist = r.uniform(0.6, arenaRadius * 0.8)
+            let jitter = r.uniform(-15.deg, 15.deg)
+            let x = cos(angle) * dist
+            let y = sin(angle) * dist
+            let radius = spec.radius * r.uniform(0.92, 1.08)
+
+            Rover(
+                radius: radius,
+                height: spec.height,
+                bodyMass: spec.mass,
+                paint: spec.color,
+                gear: spec.wheel_gear
+            )
+            .prefix("agent_\(i)")
+            .at(x: x, y: y, z: spec.height.m + 5.cm)
+            .rotate(z: angle + jitter)
+        }
+    }
+}

@@ -1,0 +1,56 @@
+<mujoco model="mounted_arm">
+  <compiler angle="radian" coordinate="local"/>
+  <option integrator="implicitfast" timestep="0.002"/>
+
+  <asset>
+    <texture builtin="checker" height="512" name="terek_checker_tex" rgb1="0.22 0.25 0.30" rgb2="0.32 0.36 0.42" type="2d" width="512"/>
+    <material name="terek_checker_mat" reflectance="0.1" texrepeat="2 2" texture="terek_checker_tex" texuniform="true"/>
+  </asset>
+
+  <worldbody>
+    <light name="overhead" dir="0 0 -1" pos="0 0 3"/>
+    <geom name="ground" type="plane" size="0 0 0.05" pos="0 0 0" material="terek_checker_mat"/>
+    <body name="base" pos="0 0 0.08">
+      <geom name="pedestal" type="cylinder" size="0.09 0.08" rgba="0.235294 0.25098 0.282353 1"/>
+      <body name="shoulder" pos="0 0 0.08">
+        <joint name="shoulder_yaw" type="hinge" axis="0 0 1" limited="true" range="-3.141593 3.141593" damping="2"/>
+        <joint name="shoulder_pitch" type="hinge" axis="0 1 0" limited="true" range="-1.570796 1.570796" damping="2"/>
+        <geom type="capsule" size="0.04 0.16" pos="0 0 0.16" rgba="0.294118 0.545098 0.745098 1" solimp="0.9 0.95 0.001" solref="0.02 1"/>
+        <body name="elbow" pos="0 0 0.32">
+          <joint name="elbow_pitch" type="hinge" axis="0 1 0" limited="true" range="-2.356194 2.356194" damping="1.2"/>
+          <geom type="capsule" size="0.03 0.136" pos="0 0 0.136" rgba="0.415686 0.690196 0.298039 1"/>
+          <body name="gripper_palm" pos="0 0 0.272">
+            <geom name="gripper_palm_geom" type="box" size="0.04 0.06 0.02" rgba="0.35 0.38 0.42 1" mass="0.25"/>
+            <body name="gripper_left_finger" pos="0 0.045 0.05">
+              <joint name="gripper_left_slide" type="slide" axis="0 1 0" limited="true" range="-0.03 0.02" damping="0.5"/>
+              <geom name="gripper_left_pad" type="box" size="0.015 0.01 0.04" rgba="0.9 0.4 0.2 1" mass="0.08"/>
+            </body>
+            <body name="gripper_right_finger" pos="0 -0.045 0.05">
+              <joint name="gripper_right_slide" type="slide" axis="0 -1 0" limited="true" range="-0.03 0.02" damping="0.5"/>
+              <geom name="gripper_right_pad" type="box" size="0.015 0.01 0.04" rgba="0.9 0.4 0.2 1" mass="0.08"/>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <position name="shoulder_yaw_position" joint="shoulder_yaw" kp="120" ctrllimited="true" ctrlrange="-3.14 3.14"/>
+    <position name="shoulder_pitch_position" joint="shoulder_pitch" kp="120" ctrllimited="true" ctrlrange="-1.57 1.57"/>
+    <position name="elbow_pitch_position" joint="elbow_pitch" kp="80" ctrllimited="true" ctrlrange="-2.35 2.35"/>
+    <position name="gripper_left_act" joint="gripper_left_slide" kp="40" ctrlrange="-0.03 0.02" ctrllimited="true"/>
+    <position name="gripper_right_act" joint="gripper_right_slide" kp="40" ctrlrange="-0.03 0.02" ctrllimited="true"/>
+  </actuator>
+
+  <sensor>
+    <jointpos name="shoulder_yaw_pos" joint="shoulder_yaw"/>
+    <jointvel name="shoulder_yaw_vel" joint="shoulder_yaw"/>
+    <jointpos name="shoulder_pitch_pos" joint="shoulder_pitch"/>
+    <jointvel name="shoulder_pitch_vel" joint="shoulder_pitch"/>
+    <jointpos name="elbow_pitch_pos" joint="elbow_pitch"/>
+    <jointvel name="elbow_pitch_vel" joint="elbow_pitch"/>
+    <jointpos name="gripper_left_pos" joint="gripper_left_slide"/>
+    <jointpos name="gripper_right_pos" joint="gripper_right_slide"/>
+  </sensor>
+</mujoco>

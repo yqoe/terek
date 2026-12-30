@@ -1,0 +1,36 @@
+name: Terek verification
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install '.[mujoco]'
+      - run: python -m unittest discover -s python/tests -v
+
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install .
+      - run: terek export-lean examples/quadruped.terek -o .terek-lean
+      - name: Install pinned Lean and fetch locked dependencies
+        working-directory: .terek-lean
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y elan
+          elan toolchain install "$(cat lean-toolchain)"
+          lake exe cache get Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.NormNum Mathlib.Tactic.Ring
+          lake env lean Claims.lean
+      - run: TEREK_TEST_LEAN=1 python -m unittest discover -s python/tests -p test_verification.py -v
+      - run: TEREK_TEST_LEAN=1 python -m unittest discover -s python/tests -p test_advisory.py -v

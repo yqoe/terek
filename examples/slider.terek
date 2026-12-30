@@ -1,0 +1,15 @@
+param travelLimit: Length = 60.mm
+Model("slider") {
+    World {
+        let stop = Sphere(radius: 20.mm).name("stop").at(x: 100.mm)
+        let carriage = Body("carriage") {
+            SlideJoint("travel", axis: .x).range(0.mm ... travelLimit)
+            Sphere(radius: 15.mm).name("tip")
+        }
+    }
+    Verify {
+        ForAll(limits(carriage.travel)) {
+            assert(clearance(carriage.tip, stop) >= 5.mm)
+        }
+    }
+}

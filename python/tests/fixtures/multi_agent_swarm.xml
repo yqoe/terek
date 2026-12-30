@@ -1,0 +1,134 @@
+<mujoco model="multi_agent_swarm">
+  <compiler angle="radian" coordinate="local"/>
+  <option integrator="implicitfast" timestep="0.002"/>
+
+  <asset>
+    <texture builtin="checker" height="512" name="terek_checker_tex" rgb1="0.22 0.25 0.30" rgb2="0.32 0.36 0.42" type="2d" width="512"/>
+    <material name="terek_checker_mat" reflectance="0.1" texrepeat="2 2" texture="terek_checker_tex" texuniform="true"/>
+  </asset>
+
+  <worldbody>
+    <light name="key" dir="-0.2 0.2 -1" pos="2 -2 5"/>
+    <geom name="ground" type="plane" size="0 0 0.05" pos="0 0 0" material="terek_checker_mat"/>
+    <body name="agent_0_chassis" pos="1.080609 0 0.13" euler="0 0 0.238628">
+      <freejoint name="agent_0_chassis_free"/>
+      <geom name="agent_0_shell" type="cylinder" size="0.119738 0.04" rgba="0.180392 0.8 0.443137 1" mass="1.2"/>
+      <site name="agent_0_imu" pos="0 0 0.04"/>
+      <body name="agent_0_wheel_0" pos="0 -0.144738 -0.02">
+        <joint name="agent_0_wheel_0_axle" type="hinge" axis="0 1 0" damping="0.2"/>
+        <geom name="agent_0_tire_0" type="cylinder" size="0.05 0.015" euler="1.570796 0 0" rgba="0.133333 0.145098 0.164706 1" friction="1.1 0.005 0.0001" solref="0.02 1"/>
+      </body>
+      <body name="agent_0_wheel_1" pos="0 0.144738 -0.02">
+        <joint name="agent_0_wheel_1_axle" type="hinge" axis="0 1 0" damping="0.2"/>
+        <geom name="agent_0_tire_1" type="cylinder" size="0.05 0.015" euler="1.570796 0 0" rgba="0.133333 0.145098 0.164706 1" friction="1.1 0.005 0.0001" solref="0.02 1"/>
+      </body>
+    </body>
+    <body name="agent_1_chassis" pos="0.587457 1.017505 0.17" euler="0 0 0.900477">
+      <freejoint name="agent_1_chassis_free"/>
+      <geom name="agent_1_shell" type="cylinder" size="0.182372 0.06" rgba="0.901961 0.494118 0.133333 1" mass="3.5"/>
+      <site name="agent_1_imu" pos="0 0 0.06"/>
+      <body name="agent_1_wheel_0" pos="0 -0.207372 -0.03">
+        <joint name="agent_1_wheel_0_axle" type="hinge" axis="0 1 0" damping="0.2"/>
+        <geom name="agent_1_tire_0" type="cylinder" size="0.05 0.015" euler="1.570796 0 0" rgba="0.133333 0.145098 0.164706 1" friction="1.1 0.005 0.0001" solref="0.02 1"/>
+      </body>
+      <body name="agent_1_wheel_1" pos="0 0.207372 -0.03">
+        <joint name="agent_1_wheel_1_axle" type="hinge" axis="0 1 0" damping="0.2"/>
+        <geom name="agent_1_tire_1" type="cylinder" size="0.05 0.015" euler="1.570796 0 0" rgba="0.133333 0.145098 0.164706 1" friction="1.1 0.005 0.0001" solref="0.02 1"/>
+      </body>
+    </body>
+    <body name="agent_2_chassis" pos="-0.808526 1.400408 0.15" euler="0 0 2.328495">
+      <freejoint name="agent_2_chassis_free"/>
+      <geom name="agent_2_shell" type="cylinder" size="0.147626 0.05" rgba="0.203922 0.596078 0.858824 1" mass="1.8"/>
+      <site name="agent_2_imu" pos="0 0 0.05"/>
+      <body name="agent_2_wheel_0" pos="0 -0.172626 -0.025">
+        <joint name="agent_2_wheel_0_axle" type="hinge" axis="0 1 0" damping="0.2"/>
+        <geom name="agent_2_tire_0" type="cylinder" size="0.05 0.015" euler="1.570796 0 0" rgba="0.133333 0.145098 0.164706 1" friction="1.1 0.005 0.0001" solref="0.02 1"/>
+      </body>
+      <body name="agent_2_wheel_1" pos="0 0.172626 -0.025">
+        <joint name="agent_2_wheel_1_axle" type="hinge" axis="0 1 0" damping="0.2"/>
+        <geom name="agent_2_tire_1" type="cylinder" size="0.05 0.015" euler="1.570796 0 0" rgba="0.133333 0.145098 0.164706 1" friction="1.1 0.005 0.0001" solref="0.02 1"/>
+      </body>
+    </body>
+    <body name="agent_3_chassis" pos="-0.788711 0 0.13" euler="0 0 3.239727">
+      <freejoint name="agent_3_chassis_free"/>
+      <geom name="agent_3_shell" type="cylinder" size="0.113091 0.04" rgba="0.180392 0.8 0.443137 1" mass="1.2"/>
+      <site name="agent_3_imu" pos="0 0 0.04"/>
+      <body name="agent_3_wheel_0" pos="0 -0.138091 -0.02">
+        <joint name="agent_3_wheel_0_axle" type="hinge" axis="0 1 0" damping="0.2"/>
+        <geom name="agent_3_tire_0" type="cylinder" size="0.05 0.015" euler="1.570796 0 0" rgba="0.133333 0.145098 0.164706 1" friction="1.1 0.005 0.0001" solref="0.02 1"/>
+      </body>
+      <body name="agent_3_wheel_1" pos="0 0.138091 -0.02">
+        <joint name="agent_3_wheel_1_axle" type="hinge" axis="0 1 0" damping="0.2"/>
+        <geom name="agent_3_tire_1" type="cylinder" size="0.05 0.015" euler="1.570796 0 0" rgba="0.133333 0.145098 0.164706 1" friction="1.1 0.005 0.0001" solref="0.02 1"/>
+      </body>
+    </body>
+    <body name="agent_4_chassis" pos="-0.494443 -0.856401 0.17" euler="0 0 3.933682">
+      <freejoint name="agent_4_chassis_free"/>
+      <geom name="agent_4_shell" type="cylinder" size="0.167092 0.06" rgba="0.901961 0.494118 0.133333 1" mass="3.5"/>
+      <site name="agent_4_imu" pos="0 0 0.06"/>
+      <body name="agent_4_wheel_0" pos="0 -0.192092 -0.03">
+        <joint name="agent_4_wheel_0_axle" type="hinge" axis="0 1 0" damping="0.2"/>
+        <geom name="agent_4_tire_0" type="cylinder" size="0.05 0.015" euler="1.570796 0 0" rgba="0.133333 0.145098 0.164706 1" friction="1.1 0.005 0.0001" solref="0.02 1"/>
+      </body>
+      <body name="agent_4_wheel_1" pos="0 0.192092 -0.03">
+        <joint name="agent_4_wheel_1_axle" type="hinge" axis="0 1 0" damping="0.2"/>
+        <geom name="agent_4_tire_1" type="cylinder" size="0.05 0.015" euler="1.570796 0 0" rgba="0.133333 0.145098 0.164706 1" friction="1.1 0.005 0.0001" solref="0.02 1"/>
+      </body>
+    </body>
+    <body name="agent_5_chassis" pos="0.418266 -0.724458 0.15" euler="0 0 4.979397">
+      <freejoint name="agent_5_chassis_free"/>
+      <geom name="agent_5_shell" type="cylinder" size="0.133787 0.05" rgba="0.203922 0.596078 0.858824 1" mass="1.8"/>
+      <site name="agent_5_imu" pos="0 0 0.05"/>
+      <body name="agent_5_wheel_0" pos="0 -0.158787 -0.025">
+        <joint name="agent_5_wheel_0_axle" type="hinge" axis="0 1 0" damping="0.2"/>
+        <geom name="agent_5_tire_0" type="cylinder" size="0.05 0.015" euler="1.570796 0 0" rgba="0.133333 0.145098 0.164706 1" friction="1.1 0.005 0.0001" solref="0.02 1"/>
+      </body>
+      <body name="agent_5_wheel_1" pos="0 0.158787 -0.025">
+        <joint name="agent_5_wheel_1_axle" type="hinge" axis="0 1 0" damping="0.2"/>
+        <geom name="agent_5_tire_1" type="cylinder" size="0.05 0.015" euler="1.570796 0 0" rgba="0.133333 0.145098 0.164706 1" friction="1.1 0.005 0.0001" solref="0.02 1"/>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <velocity name="agent_0_wheel_0_axle_velocity" joint="agent_0_wheel_0_axle" kv="2" ctrllimited="true" ctrlrange="-10 10"/>
+    <velocity name="agent_0_wheel_1_axle_velocity" joint="agent_0_wheel_1_axle" kv="2" ctrllimited="true" ctrlrange="-10 10"/>
+    <velocity name="agent_1_wheel_0_axle_velocity" joint="agent_1_wheel_0_axle" kv="2" ctrllimited="true" ctrlrange="-10 10"/>
+    <velocity name="agent_1_wheel_1_axle_velocity" joint="agent_1_wheel_1_axle" kv="2" ctrllimited="true" ctrlrange="-10 10"/>
+    <velocity name="agent_2_wheel_0_axle_velocity" joint="agent_2_wheel_0_axle" kv="2" ctrllimited="true" ctrlrange="-10 10"/>
+    <velocity name="agent_2_wheel_1_axle_velocity" joint="agent_2_wheel_1_axle" kv="2" ctrllimited="true" ctrlrange="-10 10"/>
+    <velocity name="agent_3_wheel_0_axle_velocity" joint="agent_3_wheel_0_axle" kv="2" ctrllimited="true" ctrlrange="-10 10"/>
+    <velocity name="agent_3_wheel_1_axle_velocity" joint="agent_3_wheel_1_axle" kv="2" ctrllimited="true" ctrlrange="-10 10"/>
+    <velocity name="agent_4_wheel_0_axle_velocity" joint="agent_4_wheel_0_axle" kv="2" ctrllimited="true" ctrlrange="-10 10"/>
+    <velocity name="agent_4_wheel_1_axle_velocity" joint="agent_4_wheel_1_axle" kv="2" ctrllimited="true" ctrlrange="-10 10"/>
+    <velocity name="agent_5_wheel_0_axle_velocity" joint="agent_5_wheel_0_axle" kv="2" ctrllimited="true" ctrlrange="-10 10"/>
+    <velocity name="agent_5_wheel_1_axle_velocity" joint="agent_5_wheel_1_axle" kv="2" ctrllimited="true" ctrlrange="-10 10"/>
+  </actuator>
+
+  <sensor>
+    <gyro name="agent_0_imu_gyro" site="agent_0_imu"/>
+    <accelerometer name="agent_0_imu_accel" site="agent_0_imu"/>
+    <jointvel name="agent_0_wheel_0_axle_vel" joint="agent_0_wheel_0_axle"/>
+    <jointvel name="agent_0_wheel_1_axle_vel" joint="agent_0_wheel_1_axle"/>
+    <gyro name="agent_1_imu_gyro" site="agent_1_imu"/>
+    <accelerometer name="agent_1_imu_accel" site="agent_1_imu"/>
+    <jointvel name="agent_1_wheel_0_axle_vel" joint="agent_1_wheel_0_axle"/>
+    <jointvel name="agent_1_wheel_1_axle_vel" joint="agent_1_wheel_1_axle"/>
+    <gyro name="agent_2_imu_gyro" site="agent_2_imu"/>
+    <accelerometer name="agent_2_imu_accel" site="agent_2_imu"/>
+    <jointvel name="agent_2_wheel_0_axle_vel" joint="agent_2_wheel_0_axle"/>
+    <jointvel name="agent_2_wheel_1_axle_vel" joint="agent_2_wheel_1_axle"/>
+    <gyro name="agent_3_imu_gyro" site="agent_3_imu"/>
+    <accelerometer name="agent_3_imu_accel" site="agent_3_imu"/>
+    <jointvel name="agent_3_wheel_0_axle_vel" joint="agent_3_wheel_0_axle"/>
+    <jointvel name="agent_3_wheel_1_axle_vel" joint="agent_3_wheel_1_axle"/>
+    <gyro name="agent_4_imu_gyro" site="agent_4_imu"/>
+    <accelerometer name="agent_4_imu_accel" site="agent_4_imu"/>
+    <jointvel name="agent_4_wheel_0_axle_vel" joint="agent_4_wheel_0_axle"/>
+    <jointvel name="agent_4_wheel_1_axle_vel" joint="agent_4_wheel_1_axle"/>
+    <gyro name="agent_5_imu_gyro" site="agent_5_imu"/>
+    <accelerometer name="agent_5_imu_accel" site="agent_5_imu"/>
+    <jointvel name="agent_5_wheel_0_axle_vel" joint="agent_5_wheel_0_axle"/>
+    <jointvel name="agent_5_wheel_1_axle_vel" joint="agent_5_wheel_1_axle"/>
+  </sensor>
+</mujoco>
