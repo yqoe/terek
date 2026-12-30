@@ -1,8 +1,15 @@
-# Terek
+<h1 align="center">
+  <img src="assets/terek.svg" width="120" height="120" alt="Terek sandpiper with an articulated leg"><br>
+  Terek
+</h1>
 
-**A declarative language for robotics.**
+<p align="center">A declarative language for robotics.</p>
 
-[Examples](examples) · [Language specification](SPEC.md) · [Lean verification](LEAN_VERIFICATION.md)
+<p align="center">
+  <a href="examples">Examples</a> ·
+  <a href="SPEC.md">Language specification</a> ·
+  <a href="LEAN_VERIFICATION.md">Lean verification</a>
+</p>
 
 Terek compiles a robot description into MuJoCo XML. Define the mechanism,
 its controls, and the geometric guarantees you want to check in one
